@@ -13,7 +13,7 @@ app.use(express.json());
 app.use(cookieParser());
 app.use(morgan('dev'));
 app.use(cors({
-    origin: { origin: config.CORS_ORIGIN },
+    origin: config.CORS_ORIGIN,
     credentials: true
 }));
 
