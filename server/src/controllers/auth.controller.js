@@ -2,7 +2,7 @@ import userModel from "../models/user.model.js";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import config from "../config/config.js";
-import { generateOtp , getEmailVerifyOtpHtml , getPasswordResetOtpHtml } from "../utils/utils.js";
+import { generateOtp , getEmailVerifyOtpHtml , getPasswordResetOtpHtml, getWelcomeEmailHtml } from "../utils/utils.js";
 import  { sendEmail }  from "../services/email.service.js";
 
 
@@ -40,7 +40,7 @@ export const register = async (req, res) => {
             user.email,
             'Welcome to Our App',
             '',
-            `<h1>Welcome, ${user.fullName}!</h1><p>Thank you for registering at our app.</p>`
+            getWelcomeEmailHtml(user.fullName, `${config.CLIENT_URL}/auth/login`)
         );
          
         res.status(201).json({ success: true, message: "User registered successfully" });

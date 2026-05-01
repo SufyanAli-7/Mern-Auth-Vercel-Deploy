@@ -10,222 +10,231 @@ export function getPasswordResetOtpHtml(email, otp) {
     return PASSWORD_RESET_TEMPLATE.replace('{{email}}', email).replace('{{otp}}', otp);
 }
 
+export function getWelcomeEmailHtml(fullName, url) {
+    return WELCOME_EMAIL_TEMPLATE.replace(/{{fullName}}/g, fullName).replace(/{{url}}/g, url);
+}
 
-const EMAIL_VERIFY_TEMPLATE = `
+const WELCOME_EMAIL_TEMPLATE = `
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
-
+<html>
 <head>
-  <title>Email Verify</title>
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap" rel="stylesheet" type="text/css">
-  <style type="text/css">
-    body {
-      margin: 0;
-      padding: 0;
-      font-family: 'Open Sans', sans-serif;
-      background: #E5E5E5;
-    }
-
-    table, td {
-      border-collapse: collapse;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 500px;
-      margin: 70px 0px;
-      background-color: #ffffff;
-    }
-
-    .main-content {
-      padding: 48px 30px 40px;
-      color: #000000;
-    }
-
-    .button {
-      width: 100%;
-      background: #22D172;
-      text-decoration: none;
-      display: inline-block;
-      padding: 10px 0;
-      color: #fff;
-      font-size: 14px;
-      text-align: center;
-      font-weight: bold;
-      border-radius: 7px;
-    }
-
-    @media only screen and (max-width: 480px) {
-      .container {
-        width: 80% !important;
-      }
-
-      .button {
-        width: 50% !important;
-      }
-    }
-  </style>
+  <title>Welcome</title>
 </head>
+<body style="margin:0; padding:0; background:#f4f6fb; font-family:Arial, Helvetica, sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f4f6fb; padding:20px 0;">
+    <tr>
+      <td align="center">
 
-<body>
-  <table width="100%" cellspacing="0" cellpadding="0" border="0" align="center" bgcolor="#F6FAFB">
-    <tbody>
-      <tr>
-        <td valign="top" align="center">
-          <table class="container" width="600" cellspacing="0" cellpadding="0" border="0">
-            <tbody>
-              <tr>
-                <td class="main-content">
-                  <table width="100%" cellspacing="0" cellpadding="0" border="0">
-                    <tbody>
-                      <tr>
-                        <td style="padding: 0 0 24px; font-size: 18px; line-height: 150%; font-weight: bold;">
-                          Verify your email
-                        </td>
-                      </tr>
-                      <tr>
-                        <td style="padding: 0 0 10px; font-size: 14px; line-height: 150%;">
-                          You are just one step away to verify your account for this email: <span style="color: #4C83EE;">{{email}}</span>.
-                        </td>
-                      </tr>
-                      <tr>
-                        <td style="padding: 0 0 16px; font-size: 14px; line-height: 150%; font-weight: 700;">
-                          Use below OTP to verify your account.
-                        </td>
-                      </tr>
-                      <tr>
-                        <td style="padding: 0 0 24px;">
-                          <p class="button" >{{otp}}</p>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td style="padding: 0 0 10px; font-size: 14px; line-height: 150%;">
-                          This OTP is valid for 10 minutes.
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </td>
-      </tr>
-    </tbody>
+        <!-- Container -->
+        <table width="600" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff; border-radius:10px; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,0.05);">
+
+          <!-- Header -->
+          <tr>
+            <td style="background:#6c63ff; padding:20px; text-align:center; color:#ffffff; font-size:20px; font-weight:bold;">
+              Auth App
+            </td>
+          </tr>
+
+          <!-- Body -->
+          <tr>
+            <td style="padding:30px; text-align:center; color:#333;">
+              <h1 style="margin:0 0 15px; font-size:24px;">Welcome to Our App</h1>
+
+              <p style="margin:0 0 20px; font-size:15px; color:#555;">
+                Hello,
+                <span style="display:inline-block; background:#6c63ff; color:#fff; padding:6px 14px; border-radius:20px; font-size:14px;">
+                  {{fullName}}
+                </span>
+              </p>
+
+              <p style="margin:0 0 25px; font-size:14px; color:#666; line-height:1.6;">
+                Thank you for joining us. Your account has been successfully created.
+                You can now explore all features and get started right away.
+              </p>
+
+              <a href="{{url}}" style="display:inline-block; padding:12px 24px; background:#6c63ff; color:#ffffff; text-decoration:none; border-radius:25px; font-size:14px; font-weight:bold;">
+                Get Started
+              </a>
+
+              <!-- Divider -->
+              <hr style="border:none; border-top:1px solid #eee; margin:30px 0;">
+
+              <p style="font-size:12px; color:#999; margin:0;">
+                If you did not create this account, please ignore this email.
+              </p>
+            </td>
+          </tr>
+
+        </table>
+
+        <!-- Footer -->
+        <table width="600" cellpadding="10" cellspacing="0" border="0">
+          <tr>
+            <td align="center" style="font-size:12px; color:#aaa;">
+              © 2026 Auth App. All rights reserved.
+            </td>
+          </tr>
+        </table>
+
+      </td>
+    </tr>
   </table>
 </body>
 </html>
+`
 
+
+const EMAIL_VERIFY_TEMPLATE = `
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Email Verification</title>
+</head>
+<body style="margin:0; padding:0; background:#f4f6fb; font-family:Arial, Helvetica, sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f4f6fb; padding:20px 0;">
+    <tr>
+      <td align="center">
+
+        <!-- Container -->
+        <table width="600" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff; border-radius:10px; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,0.05);">
+
+          <!-- Header -->
+          <tr>
+            <td style="background:#6c63ff; padding:20px; text-align:center; color:#ffffff; font-size:20px; font-weight:bold;">
+              Auth App
+            </td>
+          </tr>
+
+          <!-- Body -->
+          <tr>
+            <td style="padding:30px; text-align:center; color:#333;">
+              <h1 style="margin:0 0 15px; font-size:22px;">Verify Your Email</h1>
+
+              <p style="margin:0 0 15px; font-size:14px; color:#555;">
+                You are one step away from activating your account.
+              </p>
+
+              <p style="margin:0 0 20px; font-size:14px; color:#555;">
+                Email:
+                <span style="color:#6c63ff; font-weight:bold;">{{email}}</span>
+              </p>
+
+              <p style="margin:0 0 10px; font-size:14px; font-weight:600; color:#333;">
+                Use the OTP below to verify your account:
+              </p>
+
+              <!-- OTP Box -->
+              <div style="display:inline-block; padding:12px 24px; background:#6c63ff; color:#ffffff; font-size:20px; letter-spacing:3px; border-radius:8px; font-weight:bold; margin:15px 0;">
+                {{otp}}
+              </div>
+
+              <p style="margin:20px 0 0; font-size:13px; color:#888;">
+                This OTP is valid for 10 minutes.
+              </p>
+
+              <!-- Divider -->
+              <hr style="border:none; border-top:1px solid #eee; margin:30px 0;">
+
+              <p style="font-size:12px; color:#999; margin:0;">
+                If you did not request this, please ignore this email.
+              </p>
+            </td>
+          </tr>
+
+        </table>
+
+        <!-- Footer -->
+        <table width="600" cellpadding="10" cellspacing="0" border="0">
+          <tr>
+            <td align="center" style="font-size:12px; color:#aaa;">
+              © 2026 Auth App. All rights reserved.
+            </td>
+          </tr>
+        </table>
+
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
 `
 
 export const PASSWORD_RESET_TEMPLATE = `
-
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
-
+<html>
 <head>
-  <title>Password Reset</title>
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap" rel="stylesheet" type="text/css">
-  <style type="text/css">
-    body {
-      margin: 0;
-      padding: 0;
-      font-family: 'Open Sans', sans-serif;
-      background: #E5E5E5;
-    }
-
-    table, td {
-      border-collapse: collapse;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 500px;
-      margin: 70px 0px;
-      background-color: #ffffff;
-    }
-
-    .main-content {
-      padding: 48px 30px 40px;
-      color: #000000;
-    }
-
-    .button {
-      width: 100%;
-      background: #22D172;
-      text-decoration: none;
-      display: inline-block;
-      padding: 10px 0;
-      color: #fff;
-      font-size: 14px;
-      text-align: center;
-      font-weight: bold;
-      border-radius: 7px;
-    }
-
-    @media only screen and (max-width: 480px) {
-      .container {
-        width: 80% !important;
-      }
-
-      .button {
-        width: 50% !important;
-      }
-    }
-  </style>
+  <title>Password Reset</title>
 </head>
+<body style="margin:0; padding:0; background:#f4f6fb; font-family:Arial, Helvetica, sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f4f6fb; padding:20px 0;">
+    <tr>
+      <td align="center">
 
-<body>
-  <table width="100%" cellspacing="0" cellpadding="0" border="0" align="center" bgcolor="#F6FAFB">
-    <tbody>
-      <tr>
-        <td valign="top" align="center">
-          <table class="container" width="600" cellspacing="0" cellpadding="0" border="0">
-            <tbody>
-              <tr>
-                <td class="main-content">
-                  <table width="100%" cellspacing="0" cellpadding="0" border="0">
-                    <tbody>
-                      <tr>
-                        <td style="padding: 0 0 24px; font-size: 18px; line-height: 150%; font-weight: bold;">
-                          Forgot your password?
-                        </td>
-                      </tr>
-                      <tr>
-                        <td style="padding: 0 0 10px; font-size: 14px; line-height: 150%;">
-                          We received a password reset request for your account: <span style="color: #4C83EE;">{{email}}</span>.
-                        </td>
-                      </tr>
-                      <tr>
-                        <td style="padding: 0 0 16px; font-size: 14px; line-height: 150%; font-weight: 700;">
-                          Use the OTP below to reset the password.
-                        </td>
-                      </tr>
-                      <tr>
-                        <td style="padding: 0 0 24px;">
-                          <p class="button" >{{otp}}</p>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td style="padding: 0 0 10px; font-size: 14px; line-height: 150%;">
-                          The password reset otp is only valid for the next 10 minutes.
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </td>
-      </tr>
-    </tbody>
+        <!-- Container -->
+        <table width="600" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff; border-radius:10px; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,0.05);">
+
+          <!-- Header -->
+          <tr>
+            <td style="background:#6c63ff; padding:20px; text-align:center; color:#ffffff; font-size:20px; font-weight:bold;">
+              Auth App
+            </td>
+          </tr>
+
+          <!-- Body -->
+          <tr>
+            <td style="padding:30px; text-align:center; color:#333;">
+              <h1 style="margin:0 0 15px; font-size:22px;">Reset Your Password</h1>
+
+              <p style="margin:0 0 15px; font-size:14px; color:#555;">
+                We received a request to reset your password.
+              </p>
+
+              <p style="margin:0 0 20px; font-size:14px; color:#555;">
+                Account:
+                <span style="color:#6c63ff; font-weight:bold;">{{email}}</span>
+              </p>
+
+              <p style="margin:0 0 10px; font-size:14px; font-weight:600; color:#333;">
+                Use the OTP below to reset your password:
+              </p>
+
+              <!-- OTP Box -->
+              <div style="display:inline-block; padding:12px 24px; background:#6c63ff; color:#ffffff; font-size:20px; letter-spacing:3px; border-radius:8px; font-weight:bold; margin:15px 0;">
+                {{otp}}
+              </div>
+
+              <p style="margin:20px 0 0; font-size:13px; color:#888;">
+                This OTP is valid for 10 minutes.
+              </p>
+
+              <!-- Divider -->
+              <hr style="border:none; border-top:1px solid #eee; margin:30px 0;">
+
+              <p style="font-size:12px; color:#999; margin:0;">
+                If you did not request a password reset, you can safely ignore this email.
+              </p>
+            </td>
+          </tr>
+
+        </table>
+
+        <!-- Footer -->
+        <table width="600" cellpadding="10" cellspacing="0" border="0">
+          <tr>
+            <td align="center" style="font-size:12px; color:#aaa;">
+              © 2026 Auth App. All rights reserved.
+            </td>
+          </tr>
+        </table>
+
+      </td>
+    </tr>
   </table>
 </body>
 </html>

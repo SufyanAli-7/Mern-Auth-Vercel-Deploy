@@ -62,6 +62,7 @@ const Navbar = () => {
                                             <ul className='list-none m-0 p-2 bg-gray-100 text-sm rounded shadow-md border border-gray-200 relative z-10'>
                                                 <li className='py-1 px-2 hover:bg-gray-200 cursor-text whitespace-nowrap'><span className="font-semibold text-lg">{user.fullName || 'Developer'}</span> <br /> <span className="text-sm text-gray-500">{user.email || ''}</span></li>
                                                 {!user.isAccountVerified && <li className='py-1 px-2 hover:bg-gray-200 cursor-pointer font-semibold whitespace-nowrap' onClick={sendVerificationOtp}>Verify Email</li>}
+                                                <li className='py-1 px-2 hover:bg-gray-200 cursor-pointer font-semibold' onClick={()=>{navigate("/auth/forgot-password")}}>Change Password</li>
                                                 <li className='py-1 px-2 hover:bg-gray-200 cursor-pointer font-semibold' onClick={handleLogout}>Logout</li>
                                             </ul>
                                         </div>
@@ -125,6 +126,7 @@ const Navbar = () => {
                                                     <ul className='list-none m-0 p-2 bg-gray-100 shadow-md text-sm rounded border border-gray-200 relative z-10'>
                                                         <li className='py-1 px-2 hover:bg-gray-200 cursor-text whitespace-nowrap'><span className="font-semibold text-lg">{user.fullName || 'Developer'}</span> <br /> <span className="text-sm text-gray-500">{user.email || ''}</span></li>
                                                         {!user.isAccountVerified && <li className='py-1 px-2 hover:bg-gray-200 cursor-pointer font-semibold whitespace-nowrap' onClick={sendVerificationOtp}>Verify Email</li>}
+                                                        <li className='py-1 px-2 hover:bg-gray-200 cursor-pointer font-semibold' onClick={()=>{navigate("/auth/forgot-password")}}>Change Password</li>
                                                         <li className='py-1 px-2 hover:bg-gray-200 cursor-pointer font-semibold' onClick={handleLogout}>Logout</li>
                                                     </ul>
                                                 </div>
