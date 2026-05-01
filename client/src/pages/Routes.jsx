@@ -11,7 +11,7 @@ const Index = () => {
   return (
     <Routes>
          <Route path='/*' element={<Frontend />} />
-         <Route path='/auth/*' element={!isAuth ? <Auth /> : Navigate({ to: '/' })} />
+         <Route path='/auth/*' element={!isAuth ? <Auth /> : <Navigate to='/' />} />
          <Route path='/dashboard/*' element={<ProtectedRoute Component={Dashboard} />} />
          <Route path='*' element={<Page404 />} />
     </Routes>

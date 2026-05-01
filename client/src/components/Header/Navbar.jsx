@@ -49,7 +49,7 @@ const Navbar = () => {
                         </>
                         :
                         <>
-                            <button onClick={() => navigate("/Dashboard")} className="cursor-pointer px-8 py-2 bg-indigo-500 hover:bg-indigo-600 transition text-white rounded-full">
+                            <button onClick={() => navigate("/dashboard")} className="cursor-pointer px-8 py-2 bg-indigo-500 hover:bg-indigo-600 transition text-white rounded-full">
                                 Dashboard
                             </button>
                             <div className="flex flex-wrap justify-center gap-12">
@@ -100,7 +100,7 @@ const Navbar = () => {
                         </>
                         :
                         <>
-                            <button onClick={() => navigate("/Dashboard")} className="cursor-pointer px-8 py-2 bg-indigo-500 hover:bg-indigo-600 transition text-white rounded-full">
+                            <button onClick={() => navigate("/dashboard")} className="cursor-pointer px-8 py-2 bg-indigo-500 hover:bg-indigo-600 transition text-white rounded-full">
                                 Dashboard
                             </button>
                             <div className="flex flex-wrap justify-center gap-12">
